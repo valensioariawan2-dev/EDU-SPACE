@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSpace - Belajar Lebih Seru dengan Game Edukatif!</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --biru-royal: #1a237e;
+            --kuning-terang: #ffd600;
+            --abu-latar: #fafafa;
+            --teks-gelap: #212121;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--abu-latar);
+            color: var(--teks-gelap);
+        }
+
+        /* Navbar Customization */
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--biru-royal) !important;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #616161;
+        }
+        .nav-link.active {
+            color: var(--biru-royal) !important;
+            border-bottom: 2px solid var(--kuning-terang);
+        }
+        .btn-biru {
+            background-color: var(--biru-royal);
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .btn-biru:hover {
+            background-color: #121858;
+            color: #ffffff;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 80px 0;
+            background-color: #ffffff;
+        }
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--biru-royal);
+            line-height: 1.2;
+        }
+        .btn-kuning {
+            background-color: var(--kuning-terang);
+            color: var(--teks-gelap);
+            font-weight: 600;
+            padding: 12px 30px;
+        }
+        .btn-kuning:hover {
+            background-color: #e5bf00;
+        }
+
+        /* REVISI ELEMEN MOCKUP INTERFACE GAME */
+        .game-mockup-container {
+            max-width: 450px;
+            perspective: 1000px;
+        }
+        .game-screen {
+            background: linear-gradient(135deg, #303f9f, #1a237e);
+            border: 12px solid #212121;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(26, 35, 126, 0.25) !important;
+        }
+        .game-top-bar {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .small-text {
+            font-size: 0.8rem;
+        }
+        .game-content-area {
+            height: 320px;
+            background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 80%);
+        }
+        .quiz-box {
+            max-width: 80%;
+            transform: rotate(-1deg);
+            animation: floating 4s ease-in-out infinite;
+        }
+        .game-choice-btn {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            color: var(--teks-gelap) !important;
+            font-weight: 600 !important;
+            font-size: 0.9rem !important;
+            border: 2px solid transparent !important;
+            border-radius: 8px !important;
+            transition: all 0.2s ease;
+        }
+        .game-choice-btn:hover {
+            background-color: #ffffff !important;
+            transform: scale(1.03);
+        }
+        .game-choice-btn.btn-correct {
+            border-color: #4caf50 !important;
+            background-color: #e8f5e9 !important;
+            color: #2e7d32 !important;
+        }
+        .game-stand {
+            width: 100px;
+            height: 15px;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        /* Feature Card */
+        .feature-card {
+            background: #ffffff;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .icon-box-kuning {
+            background-color: rgba(255, 214, 0, 0.2);
+            color: #b79400;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.5rem;
+        }
+        .icon-box-biru {
+            background-color: rgba(26, 35, 126, 0.1);
+            color: var(--biru-royal);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.5rem;
+        }
+
+        /* Course Card */
+        .course-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Animasi Halus */
+        @keyframes floating {
+            0% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(-1deg); }
+        }
+        .animate-pulse {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        .drop-shadow {
+            filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.3));
+        }
+
+        /* Footer */
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid #e0e0e0;
+            padding: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR (GLOBAL) -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="bi bi-controller text-warning me-2"></i>EduSpace
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Kontak</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <li class="nav-item"><a class="btn btn-outline-primary px-4 rounded-pill" href="signin.html">Masuk</a></li>
+                    <li class="nav-item"><a class="btn btn-primary px-4 rounded-pill text-white" href="signup.html">Daftar</a></li>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HOME: HERO SECTION -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <h1 class="hero-title mb-4">Belajar Lebih Seru dengan Game Edukatif!</h1>
+                    <p class="text-secondary fs-5 mb-4">EduSpace mengubah materi pelajaran sekolah yang kaku menjadi petualangan game interaktif. Tingkatkan hasil belajar dan kreativitas siswa tanpa rasa bosan.</p>
+                    <a href="signin.html" class="btn btn-kuning btn-lg rounded-3 shadow-sm">Mulai Belajar Sekarang</a>
+                </div>
+                
+                <!-- KOLOM 7 SAMPAI 12: IMPLEMENTASI MOCKUP INTERFACE GAME NYATA -->
+                <div class="col-lg-6">
+                    <div class="game-mockup-container mx-auto">
+                        <!-- Frame Layar Gadget -->
+                        <div class="game-screen shadow-lg">
+                            <!-- Top Bar Game (Skor, Level, Nyawa) -->
+                            <div class="game-top-bar d-flex justify-content-between align-items-center p-2 text-white">
+                                <div class="d-flex align-items-center gap-1 small-text">
+                                    <i class="bi bi-heart-fill text-danger animate-pulse"></i>
+                                    <i class="bi bi-heart-fill text-danger animate-pulse"></i>
+                                    <i class="bi bi-heart-fill text-danger animate-pulse"></i>
+                                </div>
+                                <div class="badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill shadow-sm">
+                                    LV. 04 — ALGEBRA
+                                </div>
+                                <div class="fw-bold text-warning small-text">
+                                    <i class="bi bi-star-fill me-1"></i>SCORE: <span class="text-white">1,450</span>
+                                </div>
+                            </div>
+
+                            <!-- Konten Utama Game (Latar Belakang Edukasi) -->
+                            <div class="game-content-area d-flex flex-column justify-content-center align-items-center position-relative text-center">
+                                <!-- Elemen Dekoratif Awan Latar Belakang -->
+                                <i class="bi bi-cloud-fill position-absolute text-white opacity-50 fs-2" style="top: 15px; left: 20px;"></i>
+                                <i class="bi bi-cloud-fill position-absolute text-white opacity-50 fs-3" style="top: 35px; right: 40px;"></i>
+                                
+                                <!-- Kotak Pertanyaan Kuis di Dalam Game -->
+                                <div class="quiz-box card border-0 p-3 shadow rounded-3 bg-white mb-4">
+                                    <span class="text-muted small fw-bold text-uppercase mb-1" style="font-size: 0.7rem; letter-spacing: 1px;">Misi Matematika</span>
+                                    <h5 class="fw-bold text-dark m-0">Jika 3x + 5 = 20, <br>berapakah nilai x?</h5>
+                                </div>
+
+                                <!-- Pilihan Jawaban Ala Game Interaktif -->
+                                <div class="row w-100 px-4 g-2">
+                                    <div class="col-6">
+                                        <button class="btn game-choice-btn w-100 text-start d-flex align-items-center gap-2">
+                                            <span class="badge bg-primary">A</span> 3
+                                        </button>
+                                    </div>
+                                    <div class="col-6">
+                                        <button class="btn game-choice-btn btn-correct w-100 text-start d-flex align-items-center gap-2 shadow-sm">
+                                            <span class="badge bg-success"><i class="bi bi-check-lg"></i></span> 5
+                                        </button>
+                                    </div>
+                                    <div class="col-6">
+                                        <button class="btn game-choice-btn w-100 text-start d-flex align-items-center gap-2">
+                                            <span class="badge bg-primary">C</span> 4
+                                        </button>
+                                    </div>
+                                    <div class="col-6">
+                                        <button class="btn game-choice-btn w-100 text-start d-flex align-items-center gap-2">
+                                            <span class="badge bg-primary">D</span> 6
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Karakter Maskot Game (Muncul di Pojok Bawah) -->
+                                <div class="game-mascot position-absolute" style="bottom: 10px; right: 15px;">
+                                    <div class="bg-warning text-dark px-2 py-1 rounded-3 small fw-bold mb-1 shadow-sm position-relative">
+                                        Hore, Benar! 🌟
+                                    </div>
+                                    <i class="bi bi-controller text-white fs-2 drop-shadow"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Dudukan / Stand Meja Tablet -->
+                        <div class="game-stand mx-auto bg-secondary opacity-50"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. HOME: FITUR UTAMA -->
+    <section class="py-5 my-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Card 1: Gamifikasi -->
+                <div class="col-md-4">
+                    <div class="card feature-card p-4 h-100">
+                        <div class="icon-box-kuning mb-3">
+                            <i class="bi bi-joystick"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Belajar Berbasis Game</h5>
+                        <p class="text-secondary mb-0">Materi pelajaran dirancang dalam bentuk misi dan petualangan interaktif.</p>
+                    </div>
+                </div>
+                <!-- Card 2: Kurikulum -->
+                <div class="col-md-4">
+                    <div class="card feature-card p-4 h-100">
+                        <div class="icon-box-biru mb-3">
+                            <i class="bi bi-journal-bookmark-fill"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Kurikulum Tervalidasi</h5>
+                        <p class="text-secondary mb-0">Konten soal dan materi disesuaikan dengan standar kompetensi pendidikan nasional.</p>
+                    </div>
+                </div>
+                <!-- Card 3: Statistik -->
+                <div class="col-md-4">
+                    <div class="card feature-card p-4 h-100">
+                        <div class="icon-box-kuning mb-3">
+                            <i class="bi bi-bar-chart-line-fill"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Laporan Hasil Belajar</h5>
+                        <p class="text-secondary mb-0">Pantau perkembangan akademik siswa secara real-time lewat visualisasi data statistik.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. HOME: POPULAR COURSES -->
+    <section class="py-5 mb-5">
+        <div class="container">
+            <h2 class="fw-bold text-center mb-5" style="color: var(--biru-royal);">Rekomendasi Game Materi Populer</h2>
+            <div class="row g-4">
+                <!-- Card Materi 1 -->
+                <div class="col-md-4">
+                    <div class="card course-card h-100 bg-white">
+                        <div class="bg-warning-subtle text-center py-5">
+                            <i class="bi bi-calculator text-warning" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold card-title mb-4">Petualangan Angka SD Kelas IV</h5>
+                            <a href="signin.html" class="btn btn-biru w-100 py-2 rounded-3">Mainkan</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card Materi 2 -->
+                <div class="col-md-4">
+                    <div class="card course-card h-100 bg-white">
+                        <div class="bg-primary-subtle text-center py-5">
+                            <i class="bi bi-flag-fill text-primary" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold card-title mb-4">Kuis Pendidikan Pancasila</h5>
+                            <a href="signin.html" class="btn btn-biru w-100 py-2 rounded-3">Mainkan</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card Materi 3 -->
+                <div class="col-md-4">
+                    <div class="card course-card h-100 bg-white">
+                        <div class="bg-warning-subtle text-center py-5">
+                            <i class="bi bi-code-slash text-warning" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold card-title mb-4">Coding Pemula</h5>
+                            <a href="signin.html" class="btn btn-biru w-100 py-2 rounded-3">Mainkan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (GLOBAL) -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <h5 class="fw-bold" style="color: var(--biru-royal);"><i class="bi bi-controller text-warning me-2"></i>EduSpace</h5>
+                    <p class="text-secondary small mb-0">&copy; 2026 EduSpace. Hak Cipta Dilindungi Undang-Undang. <br><a href="#" class="text-decoration-none text-muted">Kebijakan Privasi</a> | <a href="#" class="text-decoration-none text-muted">Syarat & Ketentuan</a></p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="d-flex justify-content-center justify-content-md-end gap-3">
+                        <a href="#" class="text-secondary fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-secondary fs-4"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="text-secondary fs-4"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundled -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
