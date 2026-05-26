@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papan Skor Global - EduSpace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --biru-royal: #1a237e; --abu-latar: #f4f6f9; --sidebar-lebar: 260px; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--abu-latar); }
+        .sidebar { width: var(--sidebar-lebar); height: 100vh; position: fixed; top: 0; left: 0; background: #fff; border-right: 1px solid #e0e0e0; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; z-index: 1000; }
+        .sidebar-brand { font-weight: 700; font-size: 1.3rem; color: var(--biru-royal); text-decoration: none; display: flex; align-items: center; gap: 10px; margin-bottom: 40px; }
+        .sidebar .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #616161; font-weight: 500; border-radius: 8px; text-decoration: none; margin-bottom: 4px; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { background-color: rgba(26, 35, 126, 0.08); color: var(--biru-royal); }
+        .main-content { margin-left: var(--sidebar-lebar); padding: 40px; min-height: 100vh; }
+        .leaderboard-table { background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; }
+        .row-highlight-user { background-color: rgba(255, 214, 0, 0.12) !important; border-left: 4px solid #ffd600; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebarMenu">
+        <div>
+            <a href="#" class="sidebar-brand"><i class="bi bi-controller text-warning"></i> EduSpace</a>
+            <nav class="nav flex-column">
+                <a class="nav-link" href="dashboard.html"><i class="bi bi-grid-1x2-fill"></i> Ringkasan</a>
+                <a class="nav-link" href="misi.html"><i class="bi bi-book"></i> Misi Belajar</a>
+                <a class="nav-link active" href="skor.html"><i class="bi bi-trophy"></i> Papan Skor</a>
+            </nav>
+        </div>
+        <div class="border-top pt-3">
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <div style="width: 40px; height: 40px; background: var(--biru-royal); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:600;">V</div>
+                <div>
+                    <h6 class="m-0 fw-bold small">Valensio Rayandra</h6>
+                    <span class="text-muted" style="font-size: 0.75rem;">Siswa Level 5</span>
+                </div>
+            </div>
+            <a href="home.html" class="btn btn-outline-danger w-100 btn-sm rounded-2"><i class="bi bi-box-arrow-left"></i> Keluar</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="mb-4">
+            <h3 class="fw-bold mb-1" style="color: var(--biru-royal);">Papan Skor Global</h3>
+            <p class="text-secondary">Lihat posisimu bersaing dengan siswa penjelajah lainnya di seluruh nusantara!</p>
+        </div>
+
+        <!-- LEADERBOARD COMPONENT -->
+        <div class="card leaderboard-table shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="py-3 px-4" style="width: 100px;">Peringkat</th>
+                            <th class="py-3">Nama Siswa</th>
+                            <th class="py-3 text-center">Lencana</th>
+                            <th class="py-3 text-end px-4">Total Akumulasi XP</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                        <!-- Data Baris Kompetitor & User Akan Diurutkan Secara Real-time Menggunakan JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            // 1. Ambil XP & Lencana Terkini dari Valensio di Memori Browser
+            const userXp = parseInt(localStorage.getItem('userXp')) || 1250;
+            const userBadges = parseInt(localStorage.getItem('userBadges')) || 3;
+
+            // 2. Data Siswa Kompetitor Fiktif Lainnya
+            let players = [
+                { rank: 0, name: "Arif Budiman", badges: 6, xp: 2100, isCurrentUser: false },
+                { rank: 0, name: "Siti Rahma", badges: 5, xp: 1850, isCurrentUser: false },
+                { rank: 0, name: "Budi Santoso", badges: 4, xp: 1400, isCurrentUser: false },
+                { rank: 0, name: "Valensio Rayandra", badges: userBadges, xp: userXp, isCurrentUser: true }, // Menggunakan Data Dinamis
+                { rank: 0, name: "Dewi Lestari", badges: 2, xp: 1100, isCurrentUser: false }
+            ];
+
+            // 3. SORTING ALGORITMA: Urutkan Player Berdasarkan XP Terbanyak
+            players.sort((a, b) => b.xp - a.xp);
+
+            // 4. GENERATE ROW TABLE KEDALAM DOM HTML
+            const tbody = document.getElementById('leaderboardBody');
+            tbody.innerHTML = ""; // Bersihkan tabel awal
+
+            players.forEach((player, index) => {
+                const currentRank = index + 1;
+                let trClass = player.isCurrentUser ? 'row-highlight-user fw-bold' : '';
+                
+                // Beri Mahkota Emas/Perak/Perunggu Pada Tiga Besar
+                let rankBadge = currentRank;
+                if(currentRank === 1) rankBadge = '🥇';
+                else if(currentRank === 2) rankBadge = '🥈';
+                else if(currentRank === 3) rankBadge = '🥉';
+
+                const rowTemplate = `
+                    <tr class="${trClass}">
+                        <td class="py-3 px-4 fw-bold text-secondary">${rankBadge}</td>
+                        <td class="py-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span>${player.name}</span>
+                                ${player.isCurrentUser ? '<span class="badge bg-warning text-dark small">Kamu</span>' : ''}
+                            </div>
+                        </td>
+                        <td class="py-3 text-center text-primary fw-medium"><i class="bi bi-shield-fill text-warning me-1"></i>${player.badges}</td>
+                        <td class="py-3 text-end fw-bold text-success px-4">${player.xp.toLocaleString('id-ID')} XP</td>
+                    </tr>
+                `;
+                tbody.insertAdjacentHTML('beforeend', rowTemplate);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - EduSpace</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --biru-royal: #1a237e;
+            --kuning-terang: #ffd600;
+            --abu-latar: #fafafa;
+            --teks-gelap: #212121;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--abu-latar);
+            color: var(--teks-gelap);
+            height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Split Screen Layout */
+        .split-left {
+            background: linear-gradient(135deg, #1a237e, #0d123f);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px;
+            position: relative;
+        }
+
+        .split-right {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background-color: #ffffff;
+        }
+
+        .login-form-container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        /* Form Customization */
+        .form-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #424242;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            padding: 12px 16px;
+            border: 1px solid #e0e0e0;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        /* Focused State */
+        .form-control:focus {
+            border-color: var(--biru-royal);
+            box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.15);
+        }
+
+        .input-group-text {
+            background-color: transparent;
+            border-left: none;
+            cursor: pointer;
+            color: #757575;
+        }
+
+        .password-field {
+            border-right: none;
+        }
+
+        .btn-biru {
+            background-color: var(--biru-royal);
+            color: #ffffff;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 8px;
+            width: 100%;
+            border: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-biru:hover {
+            background-color: #121858;
+            color: #ffffff;
+        }
+
+        .btn-google {
+            background-color: #ffffff;
+            color: var(--teks-gelap);
+            border: 1px solid #e0e0e0;
+            font-weight: 500;
+            padding: 12px;
+            border-radius: 8px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-google:hover {
+            background-color: #f5f5f5;
+        }
+
+        /* Visual Element Kiri */
+        .branding-logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .visual-mockup {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="row g-0">
+        <!-- SISI KIRI: VISUAL BRANDING -->
+        <div class="col-lg-6 d-none d-lg-flex split-left">
+            <a href="#" class="branding-logo">
+                <i class="bi bi-controller text-warning me-2"></i>EduSpace
+            </a>
+
+            <div class="visual-mockup my-auto text-center mx-5">
+                <i class="bi bi-trophy text-warning mb-3" style="font-size: 5rem; filter: drop-shadow(0 4px 10px rgba(255,214,0,0.4));"></i>
+                <h3 class="fw-bold mb-2">Kumpulkan Poin & Prestasi</h3>
+                <p class="text-white-50 m-0">Setiap misi game yang kamu selesaikan akan membuka lencana baru dan menaikkan peringkatmu di papan skor nasional.</p>
+            </div>
+
+            <div class="text-white-50 small">
+                &copy; 2026 EduSpace. All rights reserved.
+            </div>
+        </div>
+
+        <!-- SISI KANAN: FORMULIR LOGIN -->
+        <div class="col-lg-6 split-right">
+            <div class="login-form-container">
+                
+                <div class="mb-4">
+                    <h2 class="fw-bold" style="color: var(--biru-royal);">Selamat Datang Kembali!</h2>
+                    <p class="text-secondary">Masuk untuk melanjutkan petualangan belajarmu.</p>
+                </div>
+
+                <!-- Diberikan ID pada form untuk JavaScript -->
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label class="form-label">Email atau Username</label>
+                        <input type="text" class="form-control" id="username" placeholder="Masukkan email atau username Anda..." required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Kata Sandi</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control password-field" id="password" placeholder="••••••••" required>
+                            <span class="input-group-text" id="togglePassword">
+                                <i class="bi bi-eye" id="eyeIcon"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4 fs-6">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label text-secondary" for="rememberMe" style="font-size: 0.9rem;">
+                                Ingat Saya
+                            </label>
+                        </div>
+                        <a href="#" class="text-decoration-none fw-semibold" style="color: var(--biru-royal); font-size: 0.9rem;">Lupa Kata Sandi?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-biru shadow-sm mb-3">Masuk Sekarang</button>
+                    
+                    <div class="text-center my-3 position-relative">
+                        <hr class="text-muted">
+                        <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 text-muted small">atau masuk dengan</span>
+                    </div>
+
+                    <button type="button" class="btn btn-google mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-google" viewBox="0 0 16 16">
+                            <path d="M15.545 6.558a9.42 9.42 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0c2.158 0 4 .799 5.42 2.1l-2.43 2.43C10.043 3.69 9.133 3.3 8 3.3c-2.48 0-4.5 2.02-4.5 4.5s2.02 4.5 4.5 4.5c2.42 0 4.19-1.4 4.19-3.72 0-.255-.026-.502-.074-.741h-4.12v-3.04h7.454z"/>
+                        </svg>
+                        Google
+                    </button>
+                </form>
+
+                <div class="text-center">
+                    <p class="text-secondary m-0" style="font-size: 0.95rem;">Belum punya akun? <a href="signup.html" class="fw-bold text-decoration-none" style="color: var(--biru-royal);">Daftar di sini</a></p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundled -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script Fungsional -->
+    <script>
+        // 1. Logika Show/Hide Password
+        const togglePassword = document.querySelector('#togglePassword');
+        const password = document.querySelector('#password');
+        const eyeIcon = document.querySelector('#eyeIcon');
+
+        togglePassword.addEventListener('click', function () {
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            eyeIcon.classList.toggle('bi-eye');
+            eyeIcon.classList.toggle('bi-eye-slash');
+        });
+
+        // 2. Logika Pengalihan Form ke Dashboard
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            window.location.href = "dashboard.html";
+        });
+    </script>
+</body>
+</html>

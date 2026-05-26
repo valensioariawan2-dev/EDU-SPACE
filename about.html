@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - EduSpace</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --biru-royal: #1a237e;
+            --kuning-terang: #ffd600;
+            --abu-latar: #fafafa;
+            --teks-gelap: #212121;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--abu-latar);
+            color: var(--teks-gelap);
+        }
+
+        /* Navbar Customization */
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--biru-royal) !important;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #616161;
+        }
+        .nav-link.active {
+            color: var(--biru-royal) !important;
+            border-bottom: 2px solid var(--kuning-terang);
+        }
+        .btn-biru {
+            background-color: var(--biru-royal);
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .btn-biru:hover {
+            background-color: #121858;
+            color: #ffffff;
+        }
+
+        /* Hero About */
+        .about-hero {
+            background-color: #ffffff;
+            padding: 100px 0;
+        }
+
+        /* Box Visi Misi */
+        .box-visi {
+            background-color: var(--biru-royal);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 40px;
+            height: 100%;
+        }
+        .box-misi {
+            background-color: var(--kuning-terang);
+            color: var(--teks-gelap);
+            border-radius: 12px;
+            padding: 40px;
+            height: 100%;
+        }
+
+        /* Team Card dengan Dukungan Foto Profil Bulat */
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            background-color: #e0e0e0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--biru-royal);
+            border: 4px solid #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden; /* Menjaga foto agar membulat sempurna */
+        }
+        
+        .team-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-card {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            padding: 30px 20px;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid #e0e0e0;
+            padding: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR (GLOBAL) -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="home.html">
+                <i class="bi bi-controller text-warning me-2"></i>EduSpace
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="signin.html" class="nav-link fw-semibold text-dark">Sign In</a>
+                    <a href="signup.html" class="btn btn-biru px-4 py-2 rounded-3">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 4. ABOUT US: HERO CERITA -->
+    <section class="about-hero text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="fw-bold mb-4" style="color: var(--biru-royal); font-size: 2.3rem;">Mengubah Cara Belajar Menjadi Lebih Menyenangkan</h2>
+                    <p class="text-secondary fs-5 lh-lg">
+                        EduSpace lahir dari keresahan terhadap metode pembelajaran konvensional yang sering kali terasa menjemukan bagi siswa. Kami percaya bahwa setiap anak memiliki rasa ingin tahu yang besar. Melalui pendekatan <em>gamification</em> yang tervalidasi secara akademis, kami mengubah materi pelajaran sekolah yang kaku menjadi petualangan digital yang interaktif, kompetitif, dan menyenangkan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ABOUT US: VISI & MISI -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4 match-height">
+                <!-- Kotak Kiri: Visi (6 Kolom) -->
+                <div class="col-md-6">
+                    <div class="box-visi shadow-sm">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <i class="bi bi-eye-fill fs-3 text-warning"></i>
+                            <h3 class="fw-bold m-0" style="font-size: 1.5rem;">VISI KAMI</h3>
+                        </div>
+                        <p class="fs-5 lh-base opacity-90 m-0">
+                            Menjadi platform pionir edukasi berbasis game nomor satu di Indonesia yang mampu meningkatkan hasil belajar dan motivasi akademik siswa secara signifikan.
+                        </p>
+                    </div>
+                </div>
+                <!-- Kotak Kanan: Misi (6 Kolom) -->
+                <div class="col-md-6">
+                    <div class="box-misi shadow-sm">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <i class="bi bi-rocket-takeoff-fill fs-3 style-color" style="color: var(--biru-royal);"></i>
+                            <h3 class="fw-bold m-0" style="font-size: 1.5rem; color: var(--biru-royal);">MISI KAMI</h3>
+                        </div>
+                        <ul class="fs-6 p-0 m-0" style="list-style-type: none;">
+                            <li class="mb-2 d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill mt-1" style="color: var(--biru-royal);"></i>
+                                <span>Mengembangkan game edukasi interaktif yang adaptif dan selaras dengan kurikulum nasional.</span>
+                            </li>
+                            <li class="mb-2 d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill mt-1" style="color: var(--biru-royal);"></i>
+                                <span>Menyajikan laporan perkembangan belajar yang transparan dan berbasis data statistik untuk orang tua serta guru.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill mt-1" style="color: var(--biru-royal);"></i>
+                                <span>Membangun ekosistem ruang belajar digital yang inklusif, aman, dan mudah diakses kapan saja.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ABOUT US: TIM KAMI (MODIFIKASI: 2 KOTAK SIMETRIS DI TENGAH) -->
+    <section class="py-5 my-5 text-center">
+        <div class="container">
+            <h2 class="fw-bold mb-5" style="color: var(--biru-royal);">Tim di Balik EduSpace</h2>
+            <div class="row g-4 justify-content-center">
+                
+                <!-- Card Member 1: Valensio Ariawan -->
+                <div class="col-md-5 col-lg-4">
+                    <div class="card team-card">
+                        <div class="team-avatar">
+                            <img src="foto.jpeg" alt="Valensio Ariawan" onerror="this.src='https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&h=200&q=80'">
+                        </div>
+                        <h5 class="fw-bold mb-1">Valensio Ariawan</h5>
+                        <p class="text-muted small m-0">Lead IT Developer</p>
+                    </div>
+                </div>
+                
+                <!-- Card Member 2: Diva Anindita -->
+                <div class="col-md-5 col-lg-4">
+                    <div class="card team-card">
+                        <div class="team-avatar">
+                            <img src="foto2.jpeg" alt="Diva Anindita" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=80'">
+                        </div>
+                        <h5 class="fw-bold mb-1">Diva Anindita</h5>
+                        <p class="text-muted small m-0">Instructional Designer</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (GLOBAL) -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <h5 class="fw-bold" style="color: var(--biru-royal);"><i class="bi bi-controller text-warning me-2"></i>EduSpace</h5>
+                    <p class="text-secondary small mb-0">&copy; 2026 EduSpace. Hak Cipta Dilindungi Undang-Undang. <br><a href="#" class="text-decoration-none text-muted">Kebijakan Privasi</a> | <a href="#" class="text-decoration-none text-muted">Syarat & Ketentuan</a></p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="d-flex justify-content-center justify-content-md-end gap-3">
+                        <a href="#" class="text-secondary fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-secondary fs-4"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="text-secondary fs-4"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundled -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

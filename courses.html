@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses & Games - EduSpace</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --biru-royal: #1a237e;
+            --kuning-terang: #ffd600;
+            --abu-latar: #f4f6f9;
+            --teks-gelap: #212121;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--abu-latar);
+            color: var(--teks-gelap);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigasi Utama */
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--biru-royal) !important;
+            font-size: 1.4rem;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #616161;
+            transition: color 0.2s;
+        }
+        .nav-link:hover {
+            color: var(--biru-royal);
+        }
+        .nav-link.active {
+            color: var(--biru-royal) !important;
+            border-bottom: 2px solid var(--kuning-terang);
+        }
+        .btn-biru {
+            background-color: var(--biru-royal);
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+        .btn-biru:hover {
+            background-color: #121858;
+            color: #ffffff;
+        }
+
+        /* Sidebar Filter */
+        .filter-sidebar {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        /* PERBAIKAN TOTAL KARTU GAME */
+        .course-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(26, 35, 126, 0.08);
+        }
+
+        /* Kepala Kartu - Solid Header dengan Padding Luas */
+        .course-card-header {
+            padding: 24px 20px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        /* Variasi Background Kepala Kartu */
+        .bg-sd-kelas-4 {
+            background-color: var(--kuning-terang);
+            color: var(--biru-royal) !important;
+        }
+        .bg-sd-kelas-6 {
+            background-color: #00bcd4;
+            color: #ffffff !important;
+        }
+        .bg-smp {
+            background-color: #0d6efd;
+            color: #ffffff !important;
+        }
+        .bg-umum {
+            background-color: #198754;
+            color: #ffffff !important;
+        }
+
+        /* Ikon Watermark di Kepala Kartu */
+        .header-bg-icon {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.12;
+            right: 15px;
+            bottom: -6px;
+            pointer-events: none;
+        }
+
+        /* Area Konten Kartu */
+        .course-card-body {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Desain Tombol Outline Biru Royal */
+        .btn-play-outline {
+            border: 2px solid var(--biru-royal);
+            color: var(--biru-royal);
+            font-weight: 700;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            width: 100%;
+            padding: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-play-outline:hover {
+            background-color: var(--biru-royal);
+            color: #ffffff;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid #e0e0e0;
+            padding: 40px 0;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGASI UTAMA (GLOBAL) -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="home.html">
+                <i class="bi bi-controller text-warning me-2"></i>EduSpace
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="signin.html" class="nav-link fw-semibold text-dark">Sign In</a>
+                    <a href="signup.html" class="btn btn-biru px-4 py-2">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTAINER UTAMA -->
+    <div class="container py-5">
+        <div class="row g-4">
+            
+            <!-- PANEL FILTER (SISI KIRI) -->
+            <div class="col-lg-3">
+                <div class="filter-sidebar shadow-sm">
+                    <h5 class="fw-bold mb-4 text-royal"><i class="bi bi-funnel-fill me-2"></i>Filter Materi</h5>
+                    
+                    <!-- Kategori Tingkatan -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-2">Tingkat Sekolah</h6>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="filterSD" checked>
+                            <label class="form-check-label small" for="filterSD">SD (Sekolah Dasar)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="filterSMP" checked>
+                            <label class="form-check-label small" for="filterSMP">SMP (Sekolah Menengah)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="filterUmum" checked>
+                            <label class="form-check-label small" for="filterUmum">Umum / Semua Umur</label>
+                        </div>
+                    </div>
+
+                    <!-- Kategori Pelajaran -->
+                    <div>
+                        <h6 class="fw-bold mb-2">Kategori Game</h6>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="catMath" checked>
+                            <label class="form-check-label small" for="catMath">Matematika</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="catScience" checked>
+                            <label class="form-check-label small" for="catScience">Sains & Alam</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="catCoding" checked>
+                            <label class="form-check-label small" for="catCoding">Koding Dasar</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRID KATALOG KURSUS (SISI KANAN) -->
+            <div class="col-lg-9">
+                <div class="row g-4">
+                    
+                    <!-- KARTU 1: SD KELAS IV (KUNING) -->
+                    <div class="col-md-6 col-xl-4">
+                        <div class="course-card">
+                            <div class="course-card-header bg-sd-kelas-4">
+                                SD Kelas IV
+                                <i class="bi bi-calculator header-bg-icon"></i>
+                            </div>
+                            <div class="course-card-body">
+                                <div>
+                                    <h5 class="fw-bold text-dark mb-1">Petualangan Angka</h5>
+                                    <div class="mb-3 small text-muted">
+                                        <i class="bi bi-star-fill text-warning me-1"></i> <span class="fw-bold text-dark">4.9</span> (1.5k pemain)
+                                    </div>
+                                    <p class="text-secondary small mb-4">Taklukkan teka-teki pecahan, kuadrat, dan aljabar dasar lewat pertarungan angka interaktif.</p>
+                                </div>
+                                <a href="signin.html" class="btn btn-play-outline text-center">Mainkan</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KARTU 2: SMP KELAS VII (BIRU) -->
+                    <div class="col-md-6 col-xl-4">
+                        <div class="course-card">
+                            <div class="course-card-header bg-smp">
+                                SMP Kelas VII
+                                <i class="bi bi-flag-fill header-bg-icon"></i>
+                            </div>
+                            <div class="course-card-body">
+                                <div>
+                                    <h5 class="fw-bold text-dark mb-1">Kuis Pancasila</h5>
+                                    <div class="mb-3 small text-muted">
+                                        <i class="bi bi-star-fill text-warning me-1"></i> <span class="fw-bold text-dark">4.8</span> (980 pemain)
+                                    </div>
+                                    <p class="text-secondary small mb-4">Jelajahi sejarah lambang negara dan implementasi norma sosial nusantara dalam petualangan pulau kuis.</p>
+                                </div>
+                                <a href="signin.html" class="btn btn-play-outline text-center">Mainkan</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KARTU 3: UMUM (HIJAU) -->
+                    <div class="col-md-6 col-xl-4">
+                        <div class="course-card">
+                            <div class="course-card-header bg-umum">
+                                Umum
+                                <i class="bi bi-code-slash header-bg-icon"></i>
+                            </div>
+                            <div class="course-card-body">
+                                <div>
+                                    <h5 class="fw-bold text-dark mb-1">CodeKnight</h5>
+                                    <div class="mb-3 small text-muted">
+                                        <i class="bi bi-star-fill text-warning me-1"></i> <span class="fw-bold text-dark">5.0</span> (2.1k pemain)
+                                    </div>
+                                    <p class="text-secondary small mb-4">Susun perintah pemrograman menggunakan teknik perulangan dan percabangan logika untuk menuntun ksatria.</p>
+                                </div>
+                                <a href="signin.html" class="btn btn-play-outline text-center">Mainkan</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KARTU 4: SD KELAS VI (CYAN) -->
+                    <div class="col-md-6 col-xl-4">
+                        <div class="course-card">
+                            <div class="course-card-header bg-sd-kelas-6">
+                                SD Kelas VI
+                                <i class="bi bi-globe-americas header-bg-icon"></i>
+                            </div>
+                            <div class="course-card-body">
+                                <div>
+                                    <h5 class="fw-bold text-dark mb-1">Detektif Tata Surya</h5>
+                                    <div class="mb-3 small text-muted">
+                                        <i class="bi bi-star-fill text-warning me-1"></i> <span class="fw-bold text-dark">4.7</span> (850 pemain)
+                                    </div>
+                                    <p class="text-secondary small mb-4">Pecahkan misteri rotasi planet, fase bulan, dan revolusi bumi untuk menyeimbangkan gravitasi luar angkasa.</p>
+                                </div>
+                                <a href="signin.html" class="btn btn-play-outline text-center">Mainkan</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER (GLOBAL) -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <h5 class="fw-bold text-royal"><i class="bi bi-controller text-warning me-2"></i>EduSpace</h5>
+                    <p class="text-secondary small mb-0">&copy; 2026 EduSpace. Hak Cipta Dilindungi Undang-Undang. <br><a href="#" class="text-decoration-none text-muted">Kebijakan Privasi</a> | <a href="#" class="text-decoration-none text-muted">Syarat & Ketentuan</a></p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="d-flex justify-content-center justify-content-md-end gap-3">
+                        <a href="#" class="text-secondary fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-secondary fs-4"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="text-secondary fs-4"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundled -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

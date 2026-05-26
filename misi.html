@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi Petualangan Premium - EduSpace</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --biru-royal: #1a237e; 
+            --kuning-terang: #ffd600; 
+            --abu-latar: #f4f6f9; 
+            --sidebar-lebar: 260px; 
+        }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--abu-latar); }
+        
+        /* SIDEBAR STYLING */
+        .sidebar { width: var(--sidebar-lebar); height: 100vh; position: fixed; top: 0; left: 0; background: #fff; border-right: 1px solid #e0e0e0; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; z-index: 1000; }
+        .sidebar-brand { font-weight: 700; font-size: 1.3rem; color: var(--biru-royal); text-decoration: none; display: flex; align-items: center; gap: 10px; margin-bottom: 40px; }
+        .sidebar .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #616161; font-weight: 500; border-radius: 8px; text-decoration: none; margin-bottom: 4px; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { background-color: rgba(26, 35, 126, 0.08); color: var(--biru-royal); }
+        
+        /* MAIN CONTENT STYLING */
+        .main-content { margin-left: var(--sidebar-lebar); padding: 40px; min-height: 100vh; }
+        
+        /* MISI CARD STYLING */
+        .misi-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; transition: all 0.3s ease; }
+        .misi-card:hover { transform: translateY(-5px); box-shadow: 0 12px 20px rgba(26, 35, 126, 0.06); }
+        
+        /* FILTER BUTTONS */
+        .btn-filter { border-radius: 20px; padding: 6px 20px; font-weight: 500; font-size: 0.9rem; }
+        
+        /* GAME ARENA: ROBOT GRID */
+        .game-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; background: #2d3748; padding: 15px; border-radius: 12px; max-width: 320px; margin: 0 auto; }
+        .game-cell { aspect-ratio: 1; background: #4a5568; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: white; }
+        .cell-robot { background: #3182ce !important; animation: bounce 0.5s infinite alternate; }
+        .cell-target { background: #ecc94b !important; }
+        .cell-path { background: #718096; }
+        
+        /* GAME ARENA: SOLAR SYSTEM */
+        .space-arena { background: #0b0d19; border-radius: 12px; padding: 20px; min-height: 180px; color: #fff; text-align: center; }
+        .sun { width: 50px; height: 50px; background: #ff9800; border-radius: 50%; box-shadow: 0 0 20px #ff9800; margin: 0 auto 15px; }
+        
+        /* REWARD BADGE ANIMATION */
+        .badge-animation {
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+        @media (max-width: 991.98px) { .sidebar { transform: translateX(-100%); transition: transform 0.3s; } .sidebar.show { transform: translateX(0); } .main-content { margin-left: 0; padding: 20px; } }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebarMenu">
+        <div>
+            <a href="#" class="sidebar-brand"><i class="bi bi-controller text-warning"></i> EduSpace</a>
+            <nav class="nav flex-column">
+                <a class="nav-link" href="dashboard.html"><i class="bi bi-grid-1x2-fill"></i> Ringkasan</a>
+                <a class="nav-link active" href="misi.html"><i class="bi bi-book"></i> Misi Belajar</a>
+                <a class="nav-link" href="skor.html"><i class="bi bi-trophy"></i> Papan Skor</a>
+            </nav>
+        </div>
+        <div class="border-top pt-3">
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <div style="width: 40px; height: 40px; background: var(--biru-royal); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:600;">V</div>
+                <div>
+                    <h6 class="m-0 fw-bold small">Valensio Rayandra</h6>
+                    <span class="text-muted" style="font-size: 0.75rem;">Siswa Level 5</span>
+                </div>
+            </div>
+            <a href="home.html" class="btn btn-outline-danger w-100 btn-sm rounded-2"><i class="bi bi-box-arrow-left"></i> Keluar</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- Top Bar Mobile -->
+        <div class="d-flex justify-content-between align-items-center mb-4 d-lg-none">
+            <button class="btn btn-white border shadow-sm" id="sidebarToggle"><i class="bi bi-list fs-4"></i></button>
+            <h5 class="m-0 fw-bold" style="color: var(--biru-royal);"><i class="bi bi-controller text-warning me-2"></i>EduSpace</h5>
+        </div>
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+            <div>
+                <h3 class="fw-bold mb-1" style="color: var(--biru-royal);">Misi Petualangan Belajar</h3>
+                <p class="text-secondary mb-0">Selesaikan misi game interaktif untuk mengumpulkan lencana dan poin!</p>
+            </div>
+            
+            <!-- FILTER KATEGORI MISI -->
+            <ul class="nav nav-pills gap-2 bg-white p-1.5 rounded-pill shadow-sm border" id="pills-tab" role="tablist">
+                <li class="nav-item"><button class="nav-link active btn-filter" id="pills-all-tab" data-bs-toggle="pill" data-bs-target="#pills-all" type="button" role="tab">Semua Misi</button></li>
+                <li class="nav-item"><button class="nav-link btn-filter" id="pills-koding-tab" data-bs-toggle="pill" data-bs-target="#pills-koding" type="button" role="tab">💻 Koding</button></li>
+                <li class="nav-item"><button class="nav-link btn-filter" id="pills-sains-tab" data-bs-toggle="pill" data-bs-target="#pills-sains" type="button" role="tab">🔬 Sains</button></li>
+                <li class="nav-item"><button class="nav-link btn-filter" id="pills-matematika-tab" data-bs-toggle="pill" data-bs-target="#pills-matematika" type="button" role="tab">📐 Matematika</button></li>
+            </ul>
+        </div>
+
+        <!-- CONTROLLER KONTEN FILTER -->
+        <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-all" role="tabpanel"><div class="row g-4" id="all-missions-container"></div></div>
+
+            <!-- TAB: KODING -->
+            <div class="tab-pane fade" id="pills-koding" role="tabpanel">
+                <div class="row g-4" id="koding-container">
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card misi-card h-100 p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="badge bg-success-subtle text-success fw-semibold px-2.5 py-1.5 rounded-3">Koding & Logika</span>
+                                    <span class="small fw-bold text-dark">+500 XP</span>
+                                </div>
+                                <h5 class="fw-bold text-dark mb-2">Misi Robot: Perulangan Loop</h5>
+                                <p class="text-secondary small">Bantu Robot Edu mencapai kotak harta karun dengan menyusun kode perulangan yang efisien!</p>
+                            </div>
+                            <button class="btn w-100 btn-primary rounded-3 fw-medium mt-3" data-bs-toggle="modal" data-bs-target="#gameRobotModal">
+                                <i class="bi bi-play-circle-fill me-2"></i> Mainkan Game
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: SAINS -->
+            <div class="tab-pane fade" id="pills-sains" role="tabpanel">
+                <div class="row g-4" id="sains-container">
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card misi-card h-100 p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="badge bg-primary-subtle text-primary fw-semibold px-2.5 py-1.5 rounded-3">Sains & Alam</span>
+                                    <span class="small fw-bold text-dark">+350 XP</span>
+                                </div>
+                                <h5 class="fw-bold text-dark mb-2">Penjelajah Orbit Tata Surya</h5>
+                                <p class="text-secondary small">Urutkan susunan posisi planet terdekat dari Matahari untuk menyeimbangkan gravitasi galaksi.</p>
+                            </div>
+                            <button class="btn w-100 btn-primary rounded-3 fw-medium mt-3" data-bs-toggle="modal" data-bs-target="#gameSainsModal">
+                                <i class="bi bi-play-circle-fill me-2"></i> Mainkan Game
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: MATEMATIKA -->
+            <div class="tab-pane fade" id="pills-matematika" role="tabpanel">
+                <div class="row g-4" id="matematika-container">
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card misi-card h-100 p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="badge bg-warning-subtle text-warning fw-semibold px-2.5 py-1.5 rounded-3">Matematika</span>
+                                    <span class="small fw-bold text-dark">+400 XP</span>
+                                </div>
+                                <h5 class="fw-bold text-dark mb-2">Misteri Kode Gerbang Kuil</h5>
+                                <p class="text-secondary small">Pecahkan nilai variabel rahasia $X$ pada persamaan linear kuno untuk membuka pintu masuk kuil angka.</p>
+                            </div>
+                            <button class="btn w-100 btn-primary rounded-3 fw-medium mt-3" data-bs-toggle="modal" data-bs-target="#gameMatematikaModal">
+                                <i class="bi bi-play-circle-fill me-2"></i> Mainkan Game
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= MODAL APRESIASI HADIAH (REWARD MODAL) ================= -->
+    <div class="modal fade" id="rewardModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 text-center shadow-lg" style="border-radius: 20px; background: #ffffff;">
+                <div class="modal-body p-4">
+                    <!-- Efek Berkilau/Animasi Badge -->
+                    <div class="badge-animation mb-3">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-warning-subtle rounded-circle" style="width: 90px; height: 90px; border: 4px solid var(--kuning-terang);">
+                            <i id="rewardIcon" class="bi bi-shield-fill-check text-warning" style="font-size: 3rem;"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold text-dark mb-1" id="rewardTitle">Misi Selesai!</h4>
+                    <p class="text-muted small mb-3" id="rewardDesc">Kamu mendapatkan lencana baru.</p>
+                    
+                    <div class="bg-light rounded-3 p-2 mb-4">
+                        <span class="fw-bold text-success" id="rewardXp"><i class="bi bi-star-fill text-warning me-1"></i> +0 XP</span>
+                    </div>
+                    <button type="button" class="btn btn-primary w-100 rounded-3 fw-bold shadow-sm py-2" data-bs-dismiss="modal">
+                        Klaim & Simpan Poin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL GAME 1: ROBOT LOOP ================= -->
+    <div class="modal fade" id="gameRobotModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-cpu text-primary me-2"></i>Misi Koding: Jalankan Robot Loop</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <div class="col-md-6 text-center">
+                            <div class="game-grid" id="mapGrid"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-3 text-secondary">Susun Perintah Algoritma</h6>
+                            <div class="card bg-light p-3 border-0 mb-3">
+                                <p class="small text-dark mb-2"><strong>Tantangan:</strong> Berapa kali robot harus melakukan perulangan ke arah kanan untuk mencapai mahkota emas?</p>
+                                <div class="bg-white p-3 rounded-3 border">
+                                    <code class="text-primary d-block mb-2">ulangi_sebanyak ( <select id="loopCount" class="form-select form-select-sm d-inline-block w-auto mx-1"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select> ) {</code>
+                                    <code class="text-success ms-4 d-block mb-2">robot.majuKanan();</code>
+                                    <code class="text-primary d-block">}</code>
+                                </div>
+                            </div>
+                            <button class="btn btn-success w-100 py-2 rounded-3 fw-bold" onclick="runRobotGame()">Eksekusi Kode</button>
+                            <div id="robotFeedback" class="mt-3 text-center fw-semibold small"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL GAME 2: ORBIT SAINS ================= -->
+    <div class="modal fade" id="gameSainsModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-md modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-rocket-takeoff text-primary me-2"></i>Misi Sains: Posisi Planet</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <div class="space-arena mb-4">
+                        <div class="sun"></div>
+                        <p class="small text-white-50">Isi dropdown untuk meletakkan urutan planet terdekat dengan benar!</p>
+                    </div>
+                    <div class="row g-2 text-start">
+                        <div class="col-6">
+                            <label class="small fw-medium text-muted mb-1">Planet Ke-1:</label>
+                            <select id="planet1" class="form-select"><option value="">-- Pilih --</option><option value="venus">Venus</option><option value="merkurius">Merkurius</option></select>
+                        </div>
+                        <div class="col-6">
+                            <label class="small fw-medium text-muted mb-1">Planet Ke-2:</label>
+                            <select id="planet2" class="form-select"><option value="">-- Pilih --</option><option value="venus">Venus</option><option value="merkurius">Merkurius</option></select>
+                        </div>
+                    </div>
+                    <button class="btn btn-success w-100 py-2 rounded-3 fw-bold mt-4" onclick="runSainsGame()">Seimbangkan Orbit</button>
+                    <div id="sainsFeedback" class="mt-3 text-center fw-semibold small"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL GAME 3: ALGEBRA MATH ================= -->
+    <div class="modal fade" id="gameMatematikaModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-md modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-calculator text-primary me-2"></i>Misi Matematika: Pecahkan Kode</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <div class="p-4 bg-dark text-white rounded-3 mb-4 font-monospace fs-4 shadow-inner">2X + 5 = 15</div>
+                    <div class="mb-3 text-start">
+                        <label class="form-label small fw-medium text-secondary">Berapakah Nilai dari variabel X agar pintu gerbang terbuka?</label>
+                        <input type="number" id="mathAnswer" class="form-control text-center fw-bold" placeholder="Masukkan Angka">
+                    </div>
+                    <button class="btn btn-success w-100 py-2 rounded-3 fw-bold" onclick="runMathGame()">Masukkan Kode Kunci</button>
+                    <div id="mathFeedback" class="mt-3 text-center fw-semibold small"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundled -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- CANVAS CONFETTI JS LIBRARY FOR EXPLOSION EFFECT -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+    // SIDEBAR & GRID ROBOT GENERATOR
+document.querySelector('#sidebarToggle')?.addEventListener('click', () => document.querySelector('#sidebarMenu').classList.toggle('show'));
+const gridContainer = document.getElementById('mapGrid');
+for (let i = 0; i < 25; i++) {
+    const cell = document.createElement('div'); cell.className = 'game-cell';
+    if (i === 10) { cell.classList.add('cell-robot'); cell.innerHTML = '🤖'; }
+    else if (i === 14) { cell.classList.add('cell-target'); cell.innerHTML = '👑'; }
+    else if (i >= 11 && i <= 13) { cell.classList.add('cell-path'); }
+    gridContainer.appendChild(cell);
+}
+
+// COPY CARDS TO ALL TAB
+window.addEventListener('DOMContentLoaded', () => {
+    const allMissionsContainer = document.getElementById('all-missions-container');
+    ['koding-container', 'sains-container', 'matematika-container'].forEach(id => {
+        const el = document.getElementById(id);
+        if(el) allMissionsContainer.appendChild(el.firstElementChild.cloneNode(true));
+    });
+});
+
+// VARIABLE UNTUK MENAMPUNG HADIAH SEMENTARA SEBELUM DIKLAIM
+let pendingXp = 0;
+let pendingMissionKey = "";
+
+// REWARD TRIGGER FUNCTION
+function triggerReward(title, badgeName, xpAmount, iconClass, targetModalId, missionKey) {
+    const activeModal = bootstrap.Modal.getInstance(document.getElementById(targetModalId));
+    if (activeModal) activeModal.hide();
+
+    confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+
+    document.getElementById('rewardTitle').innerText = title;
+    document.getElementById('rewardDesc').innerHTML = `Selamat! Kamu mendapatkan Lencana:<br><strong>${badgeName}</strong>`;
+    document.getElementById('rewardXp').innerHTML = `<i class="bi bi-star-fill text-warning me-1"></i> +${xpAmount} XP`;
+    
+    const iconEl = document.getElementById('rewardIcon');
+    iconEl.className = `bi ${iconClass} text-warning`;
+
+    // Simpan data ke variabel sementara
+    pendingXp = parseInt(xpAmount);
+    pendingMissionKey = missionKey;
+
+    setTimeout(() => {
+        const rModal = new bootstrap.Modal(document.getElementById('rewardModal'));
+        rModal.show();
+    }, 400);
+}
+
+// FUNGSI KLAIM: JALAN SAAT TOMBOL "KLAIM & SIMPAN POIN" DIKLIK
+document.querySelector('#rewardModal .btn-primary').addEventListener('click', () => {
+    // 1. Cek apakah misi ini sudah pernah diselesaikan sebelumnya (biar tidak bisa spam poin)
+    let completedMissions = JSON.parse(localStorage.getItem('completedMissions')) || [];
+    
+    if (!completedMissions.includes(pendingMissionKey)) {
+        // Tambah ke daftar misi selesai
+        completedMissions.push(pendingMissionKey);
+        localStorage.setItem('completedMissions', JSON.stringify(completedMissions));
+
+        // Tambahkan XP ke total user
+        let currentXp = parseInt(localStorage.getItem('userXp')) || 1250; // default awal 1250 XP
+        currentXp += pendingXp;
+        localStorage.setItem('userXp', currentXp);
+
+        // Tambahkan jumlah lencana
+        let currentBadges = parseInt(localStorage.getItem('userBadges')) || 3; // default awal 3 lencana
+        currentBadges += 1;
+        localStorage.setItem('userBadges', currentBadges);
+        
+        alert(`Poin berhasil disimpan! Total XP kamu sekarang: ${currentXp} XP`);
+    } else {
+        alert("Kamu sudah pernah menyelesaikan misi ini sebelumnya. XP tetap aman!");
+    }
+});
+
+// EXECUTE GAME 1 (ROBOT)
+function runRobotGame() {
+    if (document.getElementById('loopCount').value === "4") {
+        triggerReward("Misi Koding Tuntas!", "Pelopor Logika Loop", "500", "bi-cpu-fill", "gameRobotModal", "misi_koding");
+    } else {
+        document.getElementById('robotFeedback').className = "mt-3 text-center small text-danger";
+        document.getElementById('robotFeedback').innerText = "❌ Jalur salah! Robot menabrak pembatas labirin.";
+    }
+}
+
+// EXECUTE GAME 2 (SAINS)
+function runSainsGame() {
+    const p1 = document.getElementById('planet1').value;
+    const p2 = document.getElementById('planet2').value;
+    if (p1 === "merkurius" && p2 === "venus") {
+        triggerReward("Misi Sains Sukses!", "Penjelajah Kosmos", "350", "bi-rocket-takeoff-fill", "gameSainsModal", "misi_sains");
+    } else {
+        document.getElementById('sainsFeedback').className = "mt-3 text-center small text-danger";
+        document.getElementById('sainsFeedback').innerText = "❌ Urutan planet terdekat dari matahari belum tepat.";
+    }
+}
+
+// EXECUTE GAME 3 (MATEMATIKA)
+function runMathGame() {
+    if (document.getElementById('mathAnswer').value === "5") {
+        triggerReward("Gerbang Kuil Terbuka!", "Master Aljabar Kuno", "400", "bi-mortarboard-fill", "gameMatematikaModal", "misi_matematika");
+    } else {
+        document.getElementById('mathFeedback').className = "mt-3 text-center small text-danger";
+        document.getElementById('mathFeedback').innerText = "❌ Angka sandi salah! Pintu batu raksasa tetap terkunci.";
+    }
+}
+    </script>
+</body>
+</html>

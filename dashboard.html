@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ringkasan Belajar - EduSpace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --biru-royal: #1a237e; --abu-latar: #f4f6f9; --sidebar-lebar: 260px; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--abu-latar); }
+        .sidebar { width: var(--sidebar-lebar); height: 100vh; position: fixed; top: 0; left: 0; background: #fff; border-right: 1px solid #e0e0e0; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; z-index: 1000; }
+        .sidebar-brand { font-weight: 700; font-size: 1.3rem; color: var(--biru-royal); text-decoration: none; display: flex; align-items: center; gap: 10px; margin-bottom: 40px; }
+        .sidebar .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #616161; font-weight: 500; border-radius: 8px; text-decoration: none; margin-bottom: 4px; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { background-color: rgba(26, 35, 126, 0.08); color: var(--biru-royal); }
+        .main-content { margin-left: var(--sidebar-lebar); padding: 40px; min-height: 100vh; }
+        .stat-card { background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; padding: 24px; }
+        @media (max-width: 991.98px) { .sidebar { transform: translateX(-100%); transition: transform 0.3s; } .sidebar.show { transform: translateX(0); } .main-content { margin-left: 0; padding: 20px; } }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebarMenu">
+        <div>
+            <a href="#" class="sidebar-brand"><i class="bi bi-controller text-warning"></i> EduSpace</a>
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="dashboard.html"><i class="bi bi-grid-1x2-fill"></i> Ringkasan</a>
+                <a class="nav-link" href="misi.html"><i class="bi bi-book"></i> Misi Belajar</a>
+                <a class="nav-link" href="skor.html"><i class="bi bi-trophy"></i> Papan Skor</a>
+            </nav>
+        </div>
+        <div class="border-top pt-3">
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <div style="width: 40px; height: 40px; background: var(--biru-royal); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:600;">V</div>
+                <div>
+                    <h6 class="m-0 fw-bold small">Valensio Rayandra</h6>
+                    <span class="text-muted" style="font-size: 0.75rem;">Siswa Level 5</span>
+                </div>
+            </div>
+            <a href="home.html" class="btn btn-outline-danger w-100 btn-sm rounded-2"><i class="bi bi-box-arrow-left"></i> Keluar</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="mb-4">
+            <h3 class="fw-bold mb-1" style="color: var(--biru-royal);">Ringkasan Belajar</h3>
+            <p class="text-secondary">Pantau akumulasi performa pencapaian akademis dan misimu di sini.</p>
+        </div>
+
+        <!-- STATS ROW -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="stat-card d-flex align-items-center gap-3">
+                    <div class="p-3 bg-primary-subtle text-primary rounded-3 fs-3"><i class="bi bi-star-fill text-warning"></i></div>
+                    <div>
+                        <h4 class="fw-bold mb-0" id="dashXp">1250</h4>
+                        <span class="text-muted small">Total Poin XP</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card d-flex align-items-center gap-3">
+                    <div class="p-3 bg-success-subtle text-success rounded-3 fs-3"><i class="bi bi-shield-fill-check"></i></div>
+                    <div>
+                        <h4 class="fw-bold mb-0" id="dashBadges">3</h4>
+                        <span class="text-muted small">Lencana Diraih</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card d-flex align-items-center gap-3">
+                    <div class="p-3 bg-warning-subtle text-warning rounded-3 fs-3"><i class="bi bi-check-circle-fill"></i></div>
+                    <div>
+                        <h4 class="fw-bold mb-0" id="dashCompleted">0 / 3</h4>
+                        <span class="text-muted small">Misi Utama Selesai</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RECENT PROGRESS -->
+        <div class="card stat-card">
+            <h5 class="fw-bold text-dark mb-3">Progres Misi EduSpace</h5>
+            <div class="mb-2 d-flex justify-content-between small">
+                <span class="text-secondary">Penyelesaian Modul Petualangan</span>
+                <span id="progressPercent" class="fw-bold text-primary">0%</span>
+            </div>
+            <div class="progress" style="height: 12px; border-radius: 6px;">
+                <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 0%"></div>
+            </div>
+            <button class="btn btn-outline-danger btn-sm mt-4 w-auto align-self-start" onclick="resetGameData()">Reset Simulasi Game</button>
+        </div>
+    </main>
+
+    <script>
+        // MEMBACA DAN MENAMPILKAN DATA REALISTIC DARI LOCALSTORAGE
+        window.addEventListener('DOMContentLoaded', () => {
+            // Mengambil nilai dari memori browser, atau pakai nilai default jika belum main
+            const xp = localStorage.getItem('userXp') || 1250;
+            const badges = localStorage.getItem('userBadges') || 3;
+            const completedMissions = JSON.parse(localStorage.getItem('completedMissions')) || [];
+
+            // Suntik nilai ke elemen HTML
+            document.getElementById('dashXp').innerText = xp;
+            document.getElementById('dashBadges').innerText = badges;
+            
+            const totalMissionsCount = completedMissions.length;
+            document.getElementById('dashCompleted').innerText = `${totalMissionsCount} / 3`;
+
+            // Hitung persentase progress bar (Maksimal 3 misi baru)
+            const percent = Math.round((totalMissionsCount / 3) * 100);
+            document.getElementById('progressPercent').innerText = `${percent}%`;
+            document.getElementById('progressBar').style.width = `${percent}%`;
+        });
+
+        // FUNGSI UTILITY UNTUK RESET DATA KEMBALI SEPERTI SEMULA
+        function resetGameData() {
+            if(confirm("Apakah Anda ingin merestart skor simulasi kembali ke awal?")) {
+                localStorage.clear();
+                window.location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
