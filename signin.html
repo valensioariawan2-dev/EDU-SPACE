@@ -202,7 +202,9 @@
                         <a href="#" class="text-decoration-none fw-semibold" style="color: var(--biru-royal); font-size: 0.9rem;">Lupa Kata Sandi?</a>
                     </div>
 
-                    <button type="submit" class="btn btn-biru shadow-sm mb-3">Masuk Sekarang</button>
+                    <button type="submit" id="loginBtn" class="btn btn-biru shadow-sm mb-3">Masuk Sekarang</button>
+                    <!-- Pesan error login -->
+                    <div id="loginError" class="alert alert-danger d-none py-2 small fw-medium mb-3" role="alert"></div>
                     
                     <div class="text-center my-3 position-relative">
                         <hr class="text-muted">
@@ -227,13 +229,13 @@
 
     <!-- Bootstrap 5 JS Bundled -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Script Fungsional -->
+
+    <!-- Script Login: Fetch API ke /api/login -->
     <script>
-        // 1. Logika Show/Hide Password
+        // 1. Logika Show/Hide Password (tidak diubah)
         const togglePassword = document.querySelector('#togglePassword');
-        const password = document.querySelector('#password');
-        const eyeIcon = document.querySelector('#eyeIcon');
+        const password       = document.querySelector('#password');
+        const eyeIcon        = document.querySelector('#eyeIcon');
 
         togglePassword.addEventListener('click', function () {
             const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
@@ -242,10 +244,45 @@
             eyeIcon.classList.toggle('bi-eye-slash');
         });
 
-        // 2. Logika Pengalihan Form ke Dashboard
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
-            e.preventDefault(); 
-            window.location.href = "dashboard.html";
+        // 2. Logika Login dengan Fetch API
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const email    = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const errBox   = document.getElementById('loginError');
+
+            loginBtn.disabled  = true;
+            loginBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Memverifikasi...';
+            errBox.className   = 'alert alert-danger d-none py-2 small fw-medium mb-3';
+
+            try {
+                const res  = await fetch('/api/login', {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body:    JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    // Simpan token dan data user ke sessionStorage
+                    sessionStorage.setItem('token', data.token);
+                    sessionStorage.setItem('user',  JSON.stringify(data.user));
+                    // Redirect ke dashboard
+                    window.location.href = 'dashboard.html';
+                } else {
+                    errBox.className  = 'alert alert-danger py-2 small fw-medium mb-3';
+                    errBox.innerText  = data.message || 'Login gagal, coba lagi.';
+                    loginBtn.disabled  = false;
+                    loginBtn.innerHTML = 'Masuk Sekarang';
+                }
+            } catch (err) {
+                errBox.className  = 'alert alert-danger py-2 small fw-medium mb-3';
+                errBox.innerText  = 'Koneksi gagal. Periksa internet Anda.';
+                loginBtn.disabled  = false;
+                loginBtn.innerHTML = 'Masuk Sekarang';
+            }
         });
     </script>
 </body>

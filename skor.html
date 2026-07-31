@@ -71,52 +71,73 @@
     </main>
 
     <script>
-        window.addEventListener('DOMContentLoaded', () => {
-            // 1. Ambil XP & Lencana Terkini dari Valensio di Memori Browser
-            const userXp = parseInt(localStorage.getItem('userXp')) || 1250;
-            const userBadges = parseInt(localStorage.getItem('userBadges')) || 3;
+        window.addEventListener('DOMContentLoaded', async () => {
+            const token = sessionStorage.getItem('token');
 
-            // 2. Data Siswa Kompetitor Fiktif Lainnya
-            let players = [
-                { rank: 0, name: "Arif Budiman", badges: 6, xp: 2100, isCurrentUser: false },
-                { rank: 0, name: "Siti Rahma", badges: 5, xp: 1850, isCurrentUser: false },
-                { rank: 0, name: "Budi Santoso", badges: 4, xp: 1400, isCurrentUser: false },
-                { rank: 0, name: "Valensio Rayandra", badges: userBadges, xp: userXp, isCurrentUser: true }, // Menggunakan Data Dinamis
-                { rank: 0, name: "Dewi Lestari", badges: 2, xp: 1100, isCurrentUser: false }
-            ];
+            // Guard: redirect jika tidak ada token
+            if (!token) {
+                window.location.href = 'signin.html';
+                return;
+            }
 
-            // 3. SORTING ALGORITMA: Urutkan Player Berdasarkan XP Terbanyak
-            players.sort((a, b) => b.xp - a.xp);
+            // Update nama user di sidebar
+            const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+            if (user.nama) {
+                const namaEl = document.querySelector('.fw-bold.small');
+                if (namaEl) namaEl.innerText = user.nama;
+            }
 
-            // 4. GENERATE ROW TABLE KEDALAM DOM HTML
-            const tbody = document.getElementById('leaderboardBody');
-            tbody.innerHTML = ""; // Bersihkan tabel awal
+            try {
+                const res = await fetch('/api/leaderboard', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
 
-            players.forEach((player, index) => {
-                const currentRank = index + 1;
-                let trClass = player.isCurrentUser ? 'row-highlight-user fw-bold' : '';
-                
-                // Beri Mahkota Emas/Perak/Perunggu Pada Tiga Besar
-                let rankBadge = currentRank;
-                if(currentRank === 1) rankBadge = '🥇';
-                else if(currentRank === 2) rankBadge = '🥈';
-                else if(currentRank === 3) rankBadge = '🥉';
+                if (res.status === 401) {
+                    sessionStorage.clear();
+                    window.location.href = 'signin.html';
+                    return;
+                }
 
-                const rowTemplate = `
-                    <tr class="${trClass}">
-                        <td class="py-3 px-4 fw-bold text-secondary">${rankBadge}</td>
-                        <td class="py-3">
-                            <div class="d-flex align-items-center gap-2">
-                                <span>${player.name}</span>
-                                ${player.isCurrentUser ? '<span class="badge bg-warning text-dark small">Kamu</span>' : ''}
-                            </div>
-                        </td>
-                        <td class="py-3 text-center text-primary fw-medium"><i class="bi bi-shield-fill text-warning me-1"></i>${player.badges}</td>
-                        <td class="py-3 text-end fw-bold text-success px-4">${player.xp.toLocaleString('id-ID')} XP</td>
-                    </tr>
-                `;
-                tbody.insertAdjacentHTML('beforeend', rowTemplate);
-            });
+                const players = await res.json();
+                const tbody   = document.getElementById('leaderboardBody');
+                tbody.innerHTML = '';
+
+                players.forEach((player) => {
+                    let rankBadge = player.rank;
+                    if (player.rank === 1) rankBadge = '🥇';
+                    else if (player.rank === 2) rankBadge = '🥈';
+                    else if (player.rank === 3) rankBadge = '🥉';
+
+                    const trClass = player.isCurrentUser ? 'row-highlight-user fw-bold' : '';
+                    // Tambah separator jika user di luar top 10
+                    const outsideNote = player.outsideTop10
+                        ? '<td colspan="4" class="py-2 text-center text-muted small">— Posisimu —</td>'
+                        : '';
+
+                    if (player.outsideTop10) {
+                        tbody.insertAdjacentHTML('beforeend', `<tr><td colspan="4" class="py-2 text-center text-muted small border-top">▼ Posisi Kamu ▼</td></tr>`);
+                    }
+
+                    tbody.insertAdjacentHTML('beforeend', `
+                        <tr class="${trClass}">
+                            <td class="py-3 px-4 fw-bold text-secondary">${rankBadge}</td>
+                            <td class="py-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span>${player.nama}</span>
+                                    ${player.isCurrentUser ? '<span class="badge bg-warning text-dark small">Kamu</span>' : ''}
+                                </div>
+                            </td>
+                            <td class="py-3 text-center text-primary fw-medium"><i class="bi bi-shield-fill text-warning me-1"></i>${player.badges}</td>
+                            <td class="py-3 text-end fw-bold text-success px-4">${player.xp.toLocaleString('id-ID')} XP</td>
+                        </tr>
+                    `);
+                });
+
+            } catch (err) {
+                console.error('[leaderboard] Fetch error:', err);
+                document.getElementById('leaderboardBody').innerHTML =
+                    '<tr><td colspan="4" class="text-center py-4 text-muted">Gagal memuat data leaderboard.</td></tr>';
+            }
         });
     </script>
 </body>
