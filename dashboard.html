@@ -96,31 +96,54 @@
     </main>
 
     <script>
-        // MEMBACA DAN MENAMPILKAN DATA REALISTIC DARI LOCALSTORAGE
-        window.addEventListener('DOMContentLoaded', () => {
-            // Mengambil nilai dari memori browser, atau pakai nilai default jika belum main
-            const xp = localStorage.getItem('userXp') || 1250;
-            const badges = localStorage.getItem('userBadges') || 3;
-            const completedMissions = JSON.parse(localStorage.getItem('completedMissions')) || [];
+        // DASHBOARD: Fetch data dari /api/dashboard (bukan localStorage)
+        window.addEventListener('DOMContentLoaded', async () => {
+            const token = sessionStorage.getItem('token');
 
-            // Suntik nilai ke elemen HTML
-            document.getElementById('dashXp').innerText = xp;
-            document.getElementById('dashBadges').innerText = badges;
-            
-            const totalMissionsCount = completedMissions.length;
-            document.getElementById('dashCompleted').innerText = `${totalMissionsCount} / 3`;
+            // Guard: jika tidak ada token, redirect ke signin
+            if (!token) {
+                window.location.href = 'signin.html';
+                return;
+            }
 
-            // Hitung persentase progress bar (Maksimal 3 misi baru)
-            const percent = Math.round((totalMissionsCount / 3) * 100);
-            document.getElementById('progressPercent').innerText = `${percent}%`;
-            document.getElementById('progressBar').style.width = `${percent}%`;
+            try {
+                const res = await fetch('/api/dashboard', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+
+                // Token kadaluarsa atau tidak valid
+                if (res.status === 401) {
+                    sessionStorage.clear();
+                    window.location.href = 'signin.html';
+                    return;
+                }
+
+                const data = await res.json();
+
+                // Suntik nilai ke elemen HTML (sama persis dengan sebelumnya)
+                document.getElementById('dashXp').innerText       = data.xp;
+                document.getElementById('dashBadges').innerText   = data.badges;
+                document.getElementById('dashCompleted').innerText = `${data.completedCount} / 3`;
+                document.getElementById('progressPercent').innerText = `${data.progressPercent}%`;
+                document.getElementById('progressBar').style.width   = `${data.progressPercent}%`;
+
+                // Update nama user di sidebar (jika ada)
+                const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+                if (user.nama) {
+                    const namaEl = document.querySelector('.fw-bold.small');
+                    if (namaEl) namaEl.innerText = user.nama;
+                }
+
+            } catch (err) {
+                console.error('[dashboard] Fetch error:', err);
+            }
         });
 
-        // FUNGSI UTILITY UNTUK RESET DATA KEMBALI SEPERTI SEMULA
+        // FUNGSI RESET: Hapus sesi dan kembali ke halaman awal
         function resetGameData() {
-            if(confirm("Apakah Anda ingin merestart skor simulasi kembali ke awal?")) {
-                localStorage.clear();
-                window.location.reload();
+            if (confirm("Apakah Anda ingin keluar dan mereset sesi?")) {
+                sessionStorage.clear();
+                window.location.href = 'home.html';
             }
         }
     </script>
