@@ -289,111 +289,192 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     
     <script>
-    // SIDEBAR & GRID ROBOT GENERATOR
-document.querySelector('#sidebarToggle')?.addEventListener('click', () => document.querySelector('#sidebarMenu').classList.toggle('show'));
-const gridContainer = document.getElementById('mapGrid');
-for (let i = 0; i < 25; i++) {
-    const cell = document.createElement('div'); cell.className = 'game-cell';
-    if (i === 10) { cell.classList.add('cell-robot'); cell.innerHTML = '🤖'; }
-    else if (i === 14) { cell.classList.add('cell-target'); cell.innerHTML = '👑'; }
-    else if (i >= 11 && i <= 13) { cell.classList.add('cell-path'); }
-    gridContainer.appendChild(cell);
-}
+    // ===== GUARD: Redirect jika tidak ada token =====
+    const token = sessionStorage.getItem('token');
+    if (!token) { window.location.href = 'signin.html'; }
 
-// COPY CARDS TO ALL TAB
-window.addEventListener('DOMContentLoaded', () => {
-    const allMissionsContainer = document.getElementById('all-missions-container');
-    ['koding-container', 'sains-container', 'matematika-container'].forEach(id => {
-        const el = document.getElementById(id);
-        if(el) allMissionsContainer.appendChild(el.firstElementChild.cloneNode(true));
+    // ===== SIDEBAR TOGGLE (tidak diubah) =====
+    document.querySelector('#sidebarToggle')?.addEventListener('click', () =>
+        document.querySelector('#sidebarMenu').classList.toggle('show')
+    );
+
+    // ===== GENERATE GRID ROBOT (tidak diubah) =====
+    const gridContainer = document.getElementById('mapGrid');
+    for (let i = 0; i < 25; i++) {
+        const cell = document.createElement('div'); cell.className = 'game-cell';
+        if (i === 10)                    { cell.classList.add('cell-robot');  cell.innerHTML = '🤖'; }
+        else if (i === 14)               { cell.classList.add('cell-target'); cell.innerHTML = '👑'; }
+        else if (i >= 11 && i <= 13)     { cell.classList.add('cell-path'); }
+        gridContainer.appendChild(cell);
+    }
+
+    // ===== COPY CARDS KE ALL TAB (tidak diubah) =====
+    window.addEventListener('DOMContentLoaded', () => {
+        const allMissionsContainer = document.getElementById('all-missions-container');
+        ['koding-container', 'sains-container', 'matematika-container'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) allMissionsContainer.appendChild(el.firstElementChild.cloneNode(true));
+        });
+
+        // Update nama user di sidebar dari sessionStorage
+        const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+        if (user.nama) {
+            const namaEl = document.querySelector('.fw-bold.small');
+            if (namaEl) namaEl.innerText = user.nama;
+        }
     });
-});
 
-// VARIABLE UNTUK MENAMPUNG HADIAH SEMENTARA SEBELUM DIKLAIM
-let pendingXp = 0;
-let pendingMissionKey = "";
+    // ===== VARIABLE SEMENTARA UNTUK REWARD MODAL =====
+    let pendingMissionKey = '';
+    let pendingJawaban    = '';
+    let pendingXpDisplay  = 0;
 
-// REWARD TRIGGER FUNCTION
-function triggerReward(title, badgeName, xpAmount, iconClass, targetModalId, missionKey) {
-    const activeModal = bootstrap.Modal.getInstance(document.getElementById(targetModalId));
-    if (activeModal) activeModal.hide();
+    // ===== FUNGSI UTAMA: KIRIM JAWABAN KE API =====
+    async function submitMission(mission_key, jawaban, xpDisplay, title, badgeName, iconClass, targetModalId) {
+        try {
+            const res  = await fetch('/api/mission', {
+                method:  'POST',
+                headers: {
+                    'Content-Type':  'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({ mission_key, jawaban })
+            });
 
-    confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+            if (res.status === 401) {
+                sessionStorage.clear();
+                window.location.href = 'signin.html';
+                return;
+            }
 
-    document.getElementById('rewardTitle').innerText = title;
-    document.getElementById('rewardDesc').innerHTML = `Selamat! Kamu mendapatkan Lencana:<br><strong>${badgeName}</strong>`;
-    document.getElementById('rewardXp').innerHTML = `<i class="bi bi-star-fill text-warning me-1"></i> +${xpAmount} XP`;
-    
-    const iconEl = document.getElementById('rewardIcon');
-    iconEl.className = `bi ${iconClass} text-warning`;
+            const data = await res.json();
 
-    // Simpan data ke variabel sementara
-    pendingXp = parseInt(xpAmount);
-    pendingMissionKey = missionKey;
+            if (data.already_completed) {
+                // Sudah pernah diselesaikan — tutup modal game, tampilkan notif
+                const activeModal = bootstrap.Modal.getInstance(document.getElementById(targetModalId));
+                if (activeModal) activeModal.hide();
+                alert('Kamu sudah pernah menyelesaikan misi ini sebelumnya. XP tetap aman!');
+                return;
+            }
 
-    setTimeout(() => {
-        const rModal = new bootstrap.Modal(document.getElementById('rewardModal'));
-        rModal.show();
-    }, 400);
-}
+            if (!data.success) {
+                // Jawaban salah — kembalikan feedback ke masing-masing modal
+                return { correct: false, message: data.message };
+            }
 
-// FUNGSI KLAIM: JALAN SAAT TOMBOL "KLAIM & SIMPAN POIN" DIKLIK
-document.querySelector('#rewardModal .btn-primary').addEventListener('click', () => {
-    // 1. Cek apakah misi ini sudah pernah diselesaikan sebelumnya (biar tidak bisa spam poin)
-    let completedMissions = JSON.parse(localStorage.getItem('completedMissions')) || [];
-    
-    if (!completedMissions.includes(pendingMissionKey)) {
-        // Tambah ke daftar misi selesai
-        completedMissions.push(pendingMissionKey);
-        localStorage.setItem('completedMissions', JSON.stringify(completedMissions));
+            // ===== JAWABAN BENAR: Tampilkan Reward Modal =====
+            const activeModal = bootstrap.Modal.getInstance(document.getElementById(targetModalId));
+            if (activeModal) activeModal.hide();
 
-        // Tambahkan XP ke total user
-        let currentXp = parseInt(localStorage.getItem('userXp')) || 1250; // default awal 1250 XP
-        currentXp += pendingXp;
-        localStorage.setItem('userXp', currentXp);
+            confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
 
-        // Tambahkan jumlah lencana
-        let currentBadges = parseInt(localStorage.getItem('userBadges')) || 3; // default awal 3 lencana
-        currentBadges += 1;
-        localStorage.setItem('userBadges', currentBadges);
-        
-        alert(`Poin berhasil disimpan! Total XP kamu sekarang: ${currentXp} XP`);
-    } else {
-        alert("Kamu sudah pernah menyelesaikan misi ini sebelumnya. XP tetap aman!");
+            document.getElementById('rewardTitle').innerText = title;
+            document.getElementById('rewardDesc').innerHTML  = `Selamat! Kamu mendapatkan Lencana:<br><strong>${badgeName}</strong>`;
+            document.getElementById('rewardXp').innerHTML    = `<i class="bi bi-star-fill text-warning me-1"></i> +${xpDisplay} XP`;
+            const iconEl = document.getElementById('rewardIcon');
+            iconEl.className = `bi ${iconClass} text-warning`;
+
+            // Simpan data sementara untuk tombol "Klaim"
+            pendingMissionKey = mission_key;
+            pendingJawaban    = jawaban;
+            pendingXpDisplay  = xpDisplay;
+
+            setTimeout(() => {
+                const rModal = new bootstrap.Modal(document.getElementById('rewardModal'));
+                rModal.show();
+            }, 400);
+
+            return { correct: true };
+
+        } catch (err) {
+            console.error('[mission] Fetch error:', err);
+            return { correct: false, message: 'Koneksi gagal, coba lagi.' };
+        }
     }
-});
 
-// EXECUTE GAME 1 (ROBOT)
-function runRobotGame() {
-    if (document.getElementById('loopCount').value === "4") {
-        triggerReward("Misi Koding Tuntas!", "Pelopor Logika Loop", "500", "bi-cpu-fill", "gameRobotModal", "misi_koding");
-    } else {
-        document.getElementById('robotFeedback').className = "mt-3 text-center small text-danger";
-        document.getElementById('robotFeedback').innerText = "❌ Jalur salah! Robot menabrak pembatas labirin.";
-    }
-}
+    // ===== TOMBOL KLAIM: Tidak perlu kirim ulang, sudah disimpan di API =====
+    // Reward Modal hanya ditutup, data sudah tersimpan oleh submitMission()
+    document.querySelector('#rewardModal .btn-primary').addEventListener('click', () => {
+        // Update tampilan XP di sessionStorage agar sidebar update tanpa reload
+        const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+        if (user) {
+            user.xp     = (user.xp || 0) + pendingXpDisplay;
+            user.badges = (user.badges || 0) + 1;
+            sessionStorage.setItem('user', JSON.stringify(user));
+        }
+    });
 
-// EXECUTE GAME 2 (SAINS)
-function runSainsGame() {
-    const p1 = document.getElementById('planet1').value;
-    const p2 = document.getElementById('planet2').value;
-    if (p1 === "merkurius" && p2 === "venus") {
-        triggerReward("Misi Sains Sukses!", "Penjelajah Kosmos", "350", "bi-rocket-takeoff-fill", "gameSainsModal", "misi_sains");
-    } else {
-        document.getElementById('sainsFeedback').className = "mt-3 text-center small text-danger";
-        document.getElementById('sainsFeedback').innerText = "❌ Urutan planet terdekat dari matahari belum tepat.";
-    }
-}
+    // ===== EXECUTE GAME 1 (ROBOT) =====
+    async function runRobotGame() {
+        const jawaban  = document.getElementById('loopCount').value;
+        const feedEl   = document.getElementById('robotFeedback');
 
-// EXECUTE GAME 3 (MATEMATIKA)
-function runMathGame() {
-    if (document.getElementById('mathAnswer').value === "5") {
-        triggerReward("Gerbang Kuil Terbuka!", "Master Aljabar Kuno", "400", "bi-mortarboard-fill", "gameMatematikaModal", "misi_matematika");
-    } else {
-        document.getElementById('mathFeedback').className = "mt-3 text-center small text-danger";
-        document.getElementById('mathFeedback').innerText = "❌ Angka sandi salah! Pintu batu raksasa tetap terkunci.";
+        const result = await submitMission(
+            'misi_koding', jawaban, 500,
+            'Misi Koding Tuntas!', 'Pelopor Logika Loop', 'bi-cpu-fill',
+            'gameRobotModal'
+        );
+
+        if (result && !result.correct) {
+            feedEl.className  = 'mt-3 text-center small text-danger';
+            feedEl.innerText  = '❌ Jalur salah! Robot menabrak pembatas labirin.';
+        } else if (result && result.correct) {
+            feedEl.innerText = '';
+        }
     }
-}
+
+    // ===== EXECUTE GAME 2 (SAINS) =====
+    async function runSainsGame() {
+        const p1     = document.getElementById('planet1').value;
+        const p2     = document.getElementById('planet2').value;
+        const feedEl = document.getElementById('sainsFeedback');
+
+        if (!p1 || !p2) {
+            feedEl.className = 'mt-3 text-center small text-danger';
+            feedEl.innerText = '❌ Pilih kedua planet terlebih dahulu!';
+            return;
+        }
+
+        // Jawaban dikirim sebagai "planet1,planet2" agar cocok dengan kunci_jawaban di DB
+        const jawaban = `${p1},${p2}`;
+        const result  = await submitMission(
+            'misi_sains', jawaban, 350,
+            'Misi Sains Sukses!', 'Penjelajah Kosmos', 'bi-rocket-takeoff-fill',
+            'gameSainsModal'
+        );
+
+        if (result && !result.correct) {
+            feedEl.className = 'mt-3 text-center small text-danger';
+            feedEl.innerText = '❌ Urutan planet terdekat dari matahari belum tepat.';
+        } else if (result && result.correct) {
+            feedEl.innerText = '';
+        }
+    }
+
+    // ===== EXECUTE GAME 3 (MATEMATIKA) =====
+    async function runMathGame() {
+        const jawaban = document.getElementById('mathAnswer').value;
+        const feedEl  = document.getElementById('mathFeedback');
+
+        if (!jawaban) {
+            feedEl.className = 'mt-3 text-center small text-danger';
+            feedEl.innerText = '❌ Masukkan jawaban terlebih dahulu!';
+            return;
+        }
+
+        const result = await submitMission(
+            'misi_matematika', jawaban, 400,
+            'Gerbang Kuil Terbuka!', 'Master Aljabar Kuno', 'bi-mortarboard-fill',
+            'gameMatematikaModal'
+        );
+
+        if (result && !result.correct) {
+            feedEl.className = 'mt-3 text-center small text-danger';
+            feedEl.innerText = '❌ Angka sandi salah! Pintu batu raksasa tetap terkunci.';
+        } else if (result && result.correct) {
+            feedEl.innerText = '';
+        }
+    }
     </script>
 </body>
 </html>
